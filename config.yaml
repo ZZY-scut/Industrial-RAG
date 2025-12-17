@@ -1,0 +1,42 @@
+# Industrial-RAG 配置文件
+
+# 数据路径
+data:
+  pdf_dir: "./all_data"
+  index_dir: "./indices"
+
+# 模型配置
+models:
+  # LLM模型 - Qwen2.5-7B (使用本地路径)
+  llm:
+    # 直接使用本地模型路径
+    name: "/share/home/202520143336/.cache/modelscope/Qwen/Qwen2.5-7B-Instruct"
+    device: "cuda"
+    torch_dtype: "float16"
+    max_new_tokens: 1024
+    temperature: 0.3
+    
+  # Embedding模型 - BGE-large-zh (使用本地路径)
+  embedding:
+    # 直接使用本地模型路径
+    name: "/share/home/202520143336/.cache/modelscope/AI-ModelScope/bge-large-zh-v1.5"
+    device: "cuda"
+    dimension: 1024
+
+# 文档处理
+document:
+  chunk_size: 512
+  chunk_overlap: 128
+  ocr_batch_size: 8
+  use_ocr: true  # 启用OCR处理图片型PDF
+
+# 检索配置
+search:
+  keyword_weight: 0.4
+  semantic_weight: 0.6
+  top_k: 5
+
+# Agent配置
+agent:
+  max_iterations: 5
+  min_results_threshold: 3
